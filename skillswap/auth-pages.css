@@ -1,0 +1,80 @@
+/* Sign up and log in pages – loads after skillswap-main.css */
+
+.auth-page { background: var(--alt-bg); min-height: 100vh; }
+.auth-page .site-header { border-bottom: 0; }
+
+.auth-main {
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px 64px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 28px 28px;
+}
+
+.auth-card h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.auth-card .lead { font-size: 0.8125rem; margin: 6px 0 24px; }
+
+.field { margin-bottom: 16px; }
+
+.auth-card label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+
+.auth-card input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: var(--alt-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.auth-card input::placeholder { color: #8a849c; }
+
+.auth-card input:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 1px;
+  background: var(--white);
+}
+
+.auth-card .btn {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  padding: 14px 24px;
+  margin-top: 6px;
+}
+
+.form-error {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #b3261e;
+  background: #fdecea;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.form-error[hidden] { display: none; }
+
+.switch { font-size: 0.75rem; text-align: center; margin-top: 20px; }
+.switch a { color: var(--purple); font-weight: 600; }
+.switch a:hover { text-decoration: underline; }

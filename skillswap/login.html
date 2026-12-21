@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in – SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="skillswap-main.css">
+  <link rel="stylesheet" href="auth-pages.css">
+</head>
+<body class="auth-page">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">SkillSwap</a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="login.html" class="nav-pill" data-my-profile>My profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Log in</h1>
+      <p class="lead">Welcome back. Log in to see and edit your profile.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@university.edu" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+        </div>
+
+        <p class="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary">Log in</button>
+      </form>
+
+      <p class="switch">New to SkillSwap? <a href="signup.html">Join SkillSwap</a></p>
+    </div>
+  </main>
+
+  <script src="auth-system.js"></script>
+</body>
+</html>

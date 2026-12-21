@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find skills – SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="skillswap-main.css">
+  <link rel="stylesheet" href="profile-page.css">
+  <link rel="stylesheet" href="find-skills.css">
+</head>
+<body class="profile-page find-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">SkillSwap</a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="find-skills.html" class="active" aria-current="page">Find skills</a>
+        <a href="#" id="logout-link">Log out</a>
+        <a href="profile.html" class="nav-pill">My profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="profile-main" id="find-main" hidden>
+    <div class="container wide">
+      <h1>Find skills</h1>
+      <p class="lead">Find a student who can teach what you want to learn, at a time that works for you.</p>
+
+      <form id="search-form">
+        <div class="search-field">
+          <label for="skill-search">Search by skill</label>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+            <input type="search" id="skill-search" placeholder="e.g. Guitar, Python, or English" autocomplete="off">
+          </div>
+        </div>
+
+        <section class="panel filters" aria-labelledby="filters-heading">
+          <div class="filter-heading">
+            <h2 id="filters-heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h5m4 0h9M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>
+              Filters
+            </h2>
+            <button type="button" id="clear-filters" class="link-strong">Clear filters</button>
+          </div>
+          <div class="filter-grid">
+            <div class="field">
+              <label for="min-rating">Minimum rating</label>
+              <select id="min-rating">
+                <option value="">Any</option>
+                <option value="3">3.0 and above</option>
+                <option value="4">4.0 and above</option>
+                <option value="4.5">4.5 and above</option>
+                <option value="5">5.0</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="label" id="days-label">Available days</span>
+              <div class="days" aria-labelledby="days-label" role="group">
+                <button type="button" class="day" aria-pressed="false">Mon</button>
+                <button type="button" class="day" aria-pressed="false">Tue</button>
+                <button type="button" class="day" aria-pressed="false">Wed</button>
+                <button type="button" class="day" aria-pressed="false">Thu</button>
+                <button type="button" class="day" aria-pressed="false">Fri</button>
+                <button type="button" class="day" aria-pressed="false">Sat</button>
+                <button type="button" class="day" aria-pressed="false">Sun</button>
+              </div>
+            </div>
+            <div class="field time-filter">
+              <span class="label" id="time-label">Time range</span>
+              <div class="time-fields" role="group" aria-labelledby="time-label">
+                <div><label for="filter-from">From</label><input type="time" id="filter-from"></div>
+                <div><label for="filter-to">To</label><input type="time" id="filter-to"></div>
+              </div>
+              <p id="time-error" role="alert" class="time-error" hidden>From must be earlier than To.</p>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <section class="results-section" aria-labelledby="results-heading">
+        <h2 id="results-heading" aria-live="polite">0 students found</h2>
+        <div class="results-grid" id="student-results"></div>
+        <p id="empty-results" class="panel empty-results" hidden>No matching students. Try another skill or clear the filters.</p>
+        <p class="hint demo-note">Sample students are fictional. Saved profiles from this browser also appear here.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="auth-system.js"></script>
+  <script src="find-students.js"></script>
+  <script src="find-skills.js"></script>
+</body>
+</html>

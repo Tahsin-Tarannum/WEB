@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillSwap – Trade your knowledge, not your money</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="skillswap-main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">SkillSwap</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#" class="active">Home</a>
+        <a href="#popular">Popular skills</a>
+        <a href="#how">How it works</a>
+        <a href="login.html" class="nav-pill" data-my-profile>My profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1 class="hero-logo">SkillSwap</h1>
+          <h2>Trade your knowledge,<br>not your money.</h2>
+          <p>Teach what you know. Learn what you love. Exchange skills with fellow students using your time, not your wallet.</p>
+          <div class="hero-actions">
+            <a href="signup.html" class="btn btn-primary" data-join>Join SkillSwap</a>
+            <a href="#popular" class="btn btn-secondary">Explore skills</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <!-- Simple illustration. Replace with your exported Figma illustration:
+               <img src="images/hero.png" alt="Two students swapping skills"> -->
+          <svg viewBox="0 0 460 330" role="img" aria-label="Two students at a table, one with a laptop, one with a notebook, exchanging skills">
+            <!-- swap arrows -->
+            <g fill="none" stroke="#2A1A5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M150 52 C175 28 225 28 250 48"/>
+              <path d="M240 38 L252 49 L236 55"/>
+              <path d="M250 70 C225 92 175 92 150 72"/>
+              <path d="M160 82 L148 71 L164 65"/>
+            </g>
+            <!-- chairs -->
+            <g fill="#EAE3FA" stroke="#2A1A5E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M20 118 L40 118 L50 230 L26 230 Z"/>
+              <path d="M26 230 L18 300 M50 230 L58 300"/>
+              <path d="M440 118 L420 118 L410 230 L434 230 Z" fill="#DDF0E4"/>
+              <path d="M434 230 L442 300 M410 230 L402 300"/>
+            </g>
+            <!-- boy -->
+            <g stroke="#2A1A5E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M95 230 L120 300 L158 300 L150 232 Z" fill="#5B2BC0"/>
+              <path d="M150 232 L175 300 L215 300 L200 232 Z" fill="#4A21A6"/>
+              <path d="M110 300 L158 300 L158 288 L114 288 Z" fill="#fff"/>
+              <path d="M175 300 L215 300 L215 288 L178 288 Z" fill="#fff"/>
+              <path d="M95 140 Q92 110 125 108 Q160 108 168 140 L178 232 L100 232 Z" fill="#5B2BC0"/>
+              <path d="M165 175 L215 192" fill="none"/>
+              <circle cx="132" cy="82" r="30" fill="#A8613B"/>
+              <path d="M102 76 Q104 48 132 48 Q162 50 162 76 Q150 62 132 64 Q114 64 102 76 Z" fill="#2A1A5E"/>
+              <path d="M122 96 Q132 106 144 96" fill="none"/>
+            </g>
+            <!-- girl -->
+            <g stroke="#2A1A5E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M300 232 L330 300 L368 300 L356 232 Z" fill="#2A1A5E"/>
+              <path d="M355 232 L378 300 L414 300 L392 232 Z" fill="#5B2BC0"/>
+              <path d="M330 300 L368 300 L368 288 L334 288 Z" fill="#fff"/>
+              <path d="M290 150 Q292 118 322 116 Q352 116 358 146 L362 232 L296 232 Z" fill="#DDF0E4"/>
+              <circle cx="326" cy="92" r="28" fill="#F4C9A8"/>
+              <path d="M296 96 Q290 56 326 58 Q364 58 358 100 Q354 76 332 72 Q308 72 296 96 Z" fill="#2A1A5E"/>
+              <path d="M316 104 Q326 112 338 104" fill="none"/>
+              <path d="M300 170 L262 192" fill="none"/>
+            </g>
+            <!-- table -->
+            <g stroke="#2A1A5E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="80" y="196" width="320" height="10" rx="3" fill="#fff"/>
+              <path d="M130 206 L124 296 M350 206 L356 296" fill="none"/>
+              <!-- laptop -->
+              <path d="M170 196 L174 150 L252 150 L256 196 Z" fill="#5B2BC0"/>
+              <path d="M184 160 L244 160 L244 186 L184 186 Z" fill="#EAE3FA" stroke-width="2"/>
+              <path d="M206 166 L198 173 L206 180 M222 166 L230 173 L222 180 M218 164 L210 182" fill="none" stroke="#5B2BC0" stroke-width="2.5"/>
+              <path d="M162 196 L264 196" />
+              <!-- notebook -->
+              <path d="M262 196 L272 172 L320 172 L316 196 Z" fill="#fff"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="popular">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Popular skills</h2>
+            <p class="sub">Find something you want to learn, or share something you do well.</p>
+          </div>
+          <a href="#" class="link-strong">Browse all skills →</a>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card">
+            <span class="tag tag-creative">Creative skills</span>
+            <h3>Design</h3>
+            <p class="meta">UI/UX · Graphic design</p>
+            <a href="#" class="link-strong">Explore →</a>
+          </article>
+          <article class="card">
+            <span class="tag tag-tech">Tech skills</span>
+            <h3>Programming</h3>
+            <p class="meta">Python · Web development</p>
+            <a href="#" class="link-strong">Explore →</a>
+          </article>
+          <article class="card">
+            <span class="tag tag-academic">Academic skills</span>
+            <h3>Mathematics</h3>
+            <p class="meta">Calculus · Statistics</p>
+            <a href="#" class="link-strong">Explore →</a>
+          </article>
+          <article class="card">
+            <span class="tag tag-comm">Communication</span>
+            <h3>Languages</h3>
+            <p class="meta">English · Conversation</p>
+            <a href="#" class="link-strong">Explore →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <h2>How it works</h2>
+        <p class="sub">A simple exchange of knowledge, one conversation at a time.</p>
+
+        <ol class="steps">
+          <li class="card step">
+            <span class="step-num">1</span>
+            <h3>List your skills</h3>
+            <p>Tell the community what you can teach and what you would like to learn.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num">2</span>
+            <h3>Find a match</h3>
+            <p>Connect with a student who has the skill you need.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num">3</span>
+            <h3>Swap and learn</h3>
+            <p>Arrange a session and exchange your knowledge.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#" class="logo">SkillSwap</a>
+      <p>A community built on sharing knowledge.</p>
+    </div>
+  </footer>
+
+  <script src="auth-system.js"></script>
+</body>
+</html>
