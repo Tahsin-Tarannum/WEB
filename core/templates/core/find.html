@@ -1,0 +1,46 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Find skills – SkillSwap{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'core/profile-page.css' %}"><link rel="stylesheet" href="{% static 'core/find-skills.css' %}">{% endblock %}
+{% block body_class %}profile-page find-page{% endblock %}
+{% block content %}
+<main class="profile-main"><div class="container wide">
+  <h1>Find skills</h1>
+  <p class="lead">Find a student who can teach what you want to learn, at a time that works for you.</p>
+  <form method="get">
+    <div class="search-field">{{ form.skill.label_tag }}<div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>{{ form.skill }}</div>{{ form.skill.errors }}</div>
+    <section class="panel filters">
+      <div class="filter-heading"><h2>Filters</h2><a href="{% url 'find_skills' %}" class="link-strong">Clear filters</a></div>
+      {{ form.non_field_errors }}
+      <div class="filter-grid">
+        <div class="field"><label for="{{ form.rating.id_for_label }}">Minimum rating</label>{{ form.rating }}{{ form.rating.errors }}</div>
+        <div class="field"><span class="label">Available days</span><div class="day-options">{{ form.days }}</div>{{ form.days.errors }}</div>
+        <div class="field time-filter"><span class="label">Time range</span><div class="time-fields"><div><label for="{{ form.start.id_for_label }}">From</label>{{ form.start }}{{ form.start.errors }}</div><div><label for="{{ form.end.id_for_label }}">To</label>{{ form.end }}{{ form.end.errors }}</div></div></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Search students</button></div>
+    </section>
+  </form>
+  <section class="results-section">
+    <h2>{{ page.paginator.count }} student{{ page.paginator.count|pluralize }} found</h2>
+    <div class="results-grid">
+      {% for p in page %}
+        <article class="card student-card">
+          <div class="student-top">{% include 'core/avatar.html' %}<div><h3 class="student-name">{{ p.user.full_name }}</h3><p class="student-department">{{ p.department }}</p></div></div>
+          <div class="student-rating">{% if p.rating != None %}<span class="star">★</span>{{ p.rating|floatformat:1 }} / 5{% else %}Not rated yet{% endif %}</div>
+          {% if p.bio %}<p class="student-bio">{{ p.bio }}</p>{% endif %}
+          <div><p class="label">Can teach</p><ul class="chips">{% for s in p.teaches.all %}<li class="chip">{{ s.name }}</li>{% endfor %}</ul></div>
+          {% if p.learns.all %}<div><p class="label">Wants to learn</p><ul class="chips">{% for s in p.learns.all %}<li class="chip">{{ s.name }}</li>{% endfor %}</ul></div>{% endif %}
+          <div class="availability-info"><p class="label">Availability</p>{% for slot in p.availability.all %}<p>{{ slot.get_day_display }} • {{ slot.start|time:"g:i A" }} – {{ slot.end|time:"g:i A" }}</p>{% empty %}<p>Not set yet</p>{% endfor %}</div>
+          {% if p.availability.all %}<a href="{% url 'request_session' p.user_id %}" class="btn btn-primary">Request session</a>{% else %}<p class="hint">This student has not set availability yet.</p>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    {% if not page %}<p class="panel empty-results">No matching students. Try another skill or clear the filters. New profiles appear when students save their teaching skills.</p>{% endif %}
+    <div class="pagination">
+      {% if page.has_previous %}<a class="btn btn-secondary" href="?{{ query_string }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+      <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a class="btn btn-secondary" href="?{{ query_string }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+    </div>
+  </section>
+</div></main>
+{% endblock %}

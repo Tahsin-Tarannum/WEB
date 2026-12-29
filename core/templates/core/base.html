@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SkillSwap{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/skillswap-main.css' %}">
+  {% block css %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'core/extras.css' %}">
+  <script defer src="{% static 'core/ui.js' %}"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{% if user.is_staff %}{% url 'admin_dashboard' %}{% else %}{% url 'home' %}{% endif %}" class="logo">SkillSwap</a>
+      <nav class="nav" aria-label="Main navigation">
+        {% if user.is_authenticated and user.is_staff %}
+          <a href="{% url 'admin_dashboard' %}" class="nav-pill">Admin dashboard</a>
+          <a href="{% url 'admin_signup' %}">Create Admin</a>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button">Log out</button></form>
+        {% elif user.is_authenticated %}
+          <a href="{% url 'home' %}">Home</a>
+          <a href="{% url 'find_skills' %}">Find skills</a>
+          <a href="{% url 'sessions' %}">My sessions</a>
+          <a href="{% url 'profile' %}" class="nav-pill">My profile</a>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button">Log out</button></form>
+        {% else %}
+          <a href="{% url 'home' %}">Home</a>
+          {% if request.resolver_match.url_name == 'home' %}
+          <a href="#popular">Popular skills</a><a href="#how">How it works</a>
+          {% endif %}
+          <a href="{% url 'admin_login' %}">Admin Login</a>
+          <a href="{% url 'login' %}" class="nav-pill">User Login</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  {% if messages %}
+  <div class="container flashes" aria-live="polite">
+    {% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="{% url 'home' %}" class="logo">SkillSwap</a>
+      <p>A community built on sharing knowledge.</p>
+    </div>
+  </footer>
+</body>
+</html>

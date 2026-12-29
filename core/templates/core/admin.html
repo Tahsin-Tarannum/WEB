@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Admin dashboard – SkillSwap{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'core/profile-page.css' %}">{% endblock %}
+{% block body_class %}profile-page{% endblock %}
+{% block content %}
+<main class="profile-main"><div class="container admin-wide">
+  <h1>Admin dashboard</h1><p class="lead">Manage student accounts and monitor skill exchange sessions.</p>
+  <div class="metric-grid">
+    <div class="panel metric"><span>Total students</span><strong>{{ student_count }}</strong></div>
+    <div class="panel metric"><span>Active students</span><strong>{{ active_count }}</strong></div>
+    <div class="panel metric"><span>Total sessions</span><strong>{{ session_count }}</strong></div>
+    <div class="panel metric"><span>Pending requests</span><strong>{{ pending_count }}</strong></div>
+  </div>
+  <section class="panel admin-panel">
+    <h2>Student accounts</h2>
+    <form class="action-row" method="get"><input type="search" name="q" maxlength="120" value="{{ q }}" aria-label="Search students" placeholder="Search name or email"><button class="btn btn-primary">Search</button>{% if q %}<a class="btn btn-secondary" href="{% url 'admin_dashboard' %}">Clear</a>{% endif %}</form>
+    <div class="table-scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    {% for s in students %}<tr><td>{{ s.full_name }}</td><td>{{ s.email }}</td><td>{{ s.date_joined|date:"d M Y" }}</td><td>{% if s.is_active %}<span class="status status-accepted">Active</span>{% else %}<span class="status status-cancelled">Inactive</span>{% endif %}</td><td><form method="post" action="{% url 'admin_toggle' s.pk %}">{% csrf_token %}{% if s.is_active %}<button class="btn btn-secondary" name="action" value="deactivate">Deactivate</button>{% else %}<button class="btn btn-primary" name="action" value="activate">Activate</button>{% endif %}</form></td></tr>
+    {% empty %}<tr><td colspan="5">No student accounts found.</td></tr>{% endfor %}
+    </tbody></table></div>
+    <div class="pagination">{% if students.has_previous %}<a href="?q={{ q|urlencode }}&amp;page={{ students.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ students.number }} of {{ students.paginator.num_pages }}</span>{% if students.has_next %}<a href="?q={{ q|urlencode }}&amp;page={{ students.next_page_number }}">Next</a>{% endif %}</div>
+  </section>
+  <section class="panel admin-panel"><h2>Session activity</h2>
+    <div class="table-scroll"><table><thead><tr><th>Skill</th><th>Requester</th><th>Teacher</th><th>Scheduled</th><th>Status</th></tr></thead><tbody>
+    {% for s in sessions %}<tr><td>{{ s.skill.name }}</td><td>{{ s.requester.full_name }}</td><td>{{ s.teacher.full_name }}</td><td>{{ s.scheduled_at|date:"d M Y, g:i A" }}</td><td><span class="status status-{{ s.status }}">{{ s.get_status_display }}</span></td></tr>{% empty %}<tr><td colspan="5">No session requests yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+    <div class="pagination">{% if sessions.has_previous %}<a href="?q={{ q|urlencode }}&amp;page={{ students.number }}&amp;sessions={{ sessions.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ sessions.number }} of {{ sessions.paginator.num_pages }}</span>{% if sessions.has_next %}<a href="?q={{ q|urlencode }}&amp;page={{ students.number }}&amp;sessions={{ sessions.next_page_number }}">Next</a>{% endif %}</div>
+  </section>
+</div></main>
+{% endblock %}

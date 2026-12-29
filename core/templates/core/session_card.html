@@ -1,0 +1,27 @@
+<article class="session-card">
+  <div class="session-head"><h3>{{ s.skill.name }}</h3><span class="status status-{{ s.status }}">{{ s.get_status_display }}</span></div>
+  <p>{% if incoming_card %}From {{ s.requester.full_name }}{% else %}With {{ s.teacher.full_name }}{% endif %}</p>
+  <p class="hint">{{ s.scheduled_at|date:"D, d M Y, g:i A" }} • 30 minutes</p>
+  {% if s.note %}<p class="session-note">{{ s.note }}</p>{% endif %}
+  {% if s.status == 'pending' or s.status == 'accepted' %}
+  <form method="post" action="{% url 'session_action' s.pk %}" class="action-row">
+    {% csrf_token %}
+    {% if incoming_card and s.status == 'pending' %}
+      {% if s.scheduled_at > now %}<button class="btn btn-primary" name="action" value="accept">Accept</button>{% endif %}
+      <button class="btn btn-secondary" name="action" value="reject">Reject</button>
+    {% elif s.status == 'pending' %}
+      <button class="btn btn-secondary" name="action" value="cancel">Cancel request</button>
+    {% else %}
+      <button class="btn btn-secondary" name="action" value="cancel">Cancel</button>
+      <button class="btn btn-primary" name="action" value="complete">Mark completed</button>
+    {% endif %}
+  </form>
+  {% endif %}
+  {% if s.status == 'completed' and not incoming_card %}
+    {% if s.review %}<p class="hint">Your rating: {{ s.review.score }}/5</p>{% else %}
+    <form action="{% url 'rate_session' s.pk %}" method="post" class="action-row">{% csrf_token %}
+      <label for="rate-{{ s.pk }}">Rate teacher</label><select name="score" id="rate-{{ s.pk }}" required><option value="">Select</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select>
+      <button class="btn btn-primary">Save rating</button>
+    </form>{% endif %}
+  {% endif %}
+</article>

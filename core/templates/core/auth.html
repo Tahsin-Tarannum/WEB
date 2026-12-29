@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}{% if admin_signup %}Create Admin Account{% elif signup %}Join SkillSwap{% elif admin_login %}Admin Login{% else %}User Login{% endif %} – SkillSwap{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'core/auth-pages.css' %}">{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<main class="auth-main">
+  <div class="auth-card">
+    {% if not user.is_authenticated %}
+    <nav class="auth-tabs" aria-label="Account type">
+      {% if signup or not admin_login and not admin_signup %}<a href="{% url 'login' %}" class="auth-tab active" aria-current="page">User</a>{% else %}<a href="{% url 'login' %}" class="auth-tab">User</a>{% endif %}
+      {% if admin_login or admin_signup %}<a href="{% url 'admin_login' %}" class="auth-tab active" aria-current="page">Admin</a>{% else %}<a href="{% url 'admin_login' %}" class="auth-tab">Admin</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% if admin_signup %}
+      <h1>Create Admin Account</h1><p class="lead">Create an account to manage SkillSwap.</p>
+      {% if owner_setup %}<p class="setup-note">Open <strong>Admin_Setup_Code.txt</strong> in your SkillSwap project folder and enter the code below. Only the project owner should have this code.</p>{% endif %}
+    {% elif signup %}<h1>Create User Account</h1><p class="lead">Join SkillSwap and set up your student profile.</p>
+    {% elif admin_login %}<h1>Admin Login</h1><p class="lead">Sign in to the administrator dashboard.</p>
+    {% else %}<h1>User Login</h1><p class="lead">Welcome back. Log in to continue.</p>{% endif %}
+    <form method="post">
+      {% csrf_token %}{{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+      {% if signup or admin_signup %}<p class="hint">Use at least 8 characters and avoid common or purely numeric passwords.</p>{% endif %}
+      <button type="submit" class="btn btn-primary">{% if signup or admin_signup %}Create account{% elif admin_login %}Log in as Admin{% else %}Log in as User{% endif %}</button>
+    </form>
+    {% if admin_signup %}<p class="switch">{% if user.is_authenticated %}<a href="{% url 'admin_dashboard' %}">Back to Admin Dashboard</a>{% else %}Already have an Admin account? <a href="{% url 'admin_login' %}">Admin Login</a>{% endif %}</p>
+    {% elif signup %}<p class="switch">Already have a User account? <a href="{% url 'login' %}">User Login</a></p>
+    {% elif admin_login %}<p class="switch">Need an Admin account? <a href="{% url 'admin_signup' %}">Create Admin Account</a></p>
+    {% else %}<p class="switch">New to SkillSwap? <a href="{% url 'signup' %}">Create User Account</a></p>{% endif %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Request a session – SkillSwap{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'core/profile-page.css' %}">{% endblock %}
+{% block body_class %}profile-page{% endblock %}
+{% block content %}
+<main class="profile-main"><div class="container wide">
+<a href="{% url 'find_skills' %}" class="link-strong">← Back to find skills</a>
+<h1>Request a session</h1><p class="lead">Ask {{ teacher.full_name }} for a 30-minute learning session.</p>
+<div class="profile-grid">
+<section class="panel"><h2>Session details</h2>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+<button class="btn btn-primary" type="submit">Send request</button>
+</form></section>
+<section class="panel"><h2>Available times</h2><p class="lead">Bangladesh time</p>
+{% for slot in teacher.profile.availability.all %}<p>{{ slot.get_day_display }}: {{ slot.start|time:"g:i A" }} – {{ slot.end|time:"g:i A" }}</p>{% empty %}<p>No available times yet.</p>{% endfor %}
+</section></div></div></main>
+{% endblock %}
